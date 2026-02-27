@@ -1,0 +1,39 @@
+#!/bin/bash
+
+# PATH della cartella corrente
+MAILPIT_PATH="$(cd "$(dirname "$0")" && pwd)"
+
+cd "$MAILPIT_PATH" || exit 1
+
+case "$1" in
+  on)
+    docker compose up -d
+    echo "✅ Mailpit avviato"
+    echo "📬 Web UI: http://localhost:8025"
+    echo "📨 SMTP: localhost:1025"
+    ;;
+    
+  off)
+    docker compose down
+    echo "🛑 Mailpit fermato"
+    ;;
+    
+  restart)
+    docker compose down
+    docker compose up -d
+    echo "🔄 Mailpit riavviato"
+    ;;
+    
+  logs)
+    docker compose logs -f
+    ;;
+    
+  status)
+    docker compose ps
+    ;;
+    
+  *)
+    echo "Uso: ./mailpit {on|off|restart|logs|status}"
+    exit 1
+    ;;
+esac

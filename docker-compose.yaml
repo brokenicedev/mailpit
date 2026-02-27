@@ -1,0 +1,16 @@
+
+services:
+  mailpit:
+    image: axllent/mailpit
+    container_name: mailpit-global
+    restart: unless-stopped
+    ports:
+      - "1025:1025"   # SMTP
+      - "8025:8025"   # Web UI
+    volumes:
+      - mailpit-data:/data
+    environment:
+      MP_DATA_FILE: /data/mailpit.db
+
+volumes:
+  mailpit-data:
